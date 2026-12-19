@@ -131,4 +131,543 @@
       margin-bottom: 18px;
     }
 
-    .badges
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--purple-deep);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .filters {
+      max-width: 1160px;
+      margin: 18px auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--purple-deep);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--purple-deep);
+      color: #fff;
+      border-color: var(--purple-deep);
+    }
+
+    .grid {
+      max-width: 1160px;
+      margin: 0 auto 44px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      background: #fff;
+      height: 215px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--purple-deep);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .brand-tag {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--purple-mid);
+      font-weight: 700;
+    }
+
+    .title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .shades {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .shade-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .shade-btn.active {
+      background: var(--purple-soft);
+      border-color: var(--purple-deep);
+      color: var(--purple-deep);
+      font-weight: 700;
+    }
+
+    .price-row {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+    }
+
+    .price {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--purple-deep);
+    }
+
+    .policies {
+      max-width: 1160px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+    }
+
+    .policies-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .policies-box h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--purple-deep);
+      margin-bottom: 6px;
+      font-size: 1.1rem;
+    }
+
+    .policies-box p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 29, 51, 0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: min(430px, 100%);
+      height: 100%;
+      background: var(--surface);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .drawer-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--purple-deep);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 70;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">@makep_cosmetics</a>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Buscar marca, rubor, polvo o tono..." />
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-soft" id="favFilterBtn" type="button">Favoritos (<span id="favCount">0</span>)</button>
+        <button class="btn btn-primary" id="openCartBtn" type="button">Carrito (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <h1>Maquillaje &amp; Beauty Curado</h1>
+      <p>Confirma disponibilidad y punto de entrega por DM en Instagram. Apartado con 10 días para liquidar; sin cancelaciones ni devoluciones.</p>
+      <div class="badges">
+        <span class="badge">UNITEC Campus Ecatepec</span>
+        <span class="badge">Metro Línea B: Múzquiz, Ecatepec, Olímpica y Cd. Azteca</span>
+        <span class="badge">Apartado 10 días</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="filters" id="categoryChips">
+    <button class="chip active" data-cat="Todos">Todos</button>
+    <button class="chip" data-cat="Polvos">Polvos</button>
+    <button class="chip" data-cat="Rubores">Rubores</button>
+    <button class="chip" data-cat="Iluminadores">Iluminadores</button>
+    <button class="chip" data-cat="Skincare">Skincare</button>
+  </div>
+
+  <main class="grid" id="catalogGrid"></main>
+
+  <section class="policies">
+    <div class="policies-box">
+      <div>
+        <h3>Apartado y pagos</h3>
+        <p>Periodo de liquidación de 10 días. Puedes elegir pago completo o apartado del 50% al confirmar tu pedido.</p>
+      </div>
+      <div>
+        <h3>Política de cambios</h3>
+        <p>No hay cancelaciones ni devoluciones. Revisa tonos y cantidades antes de confirmar por DM.</p>
+      </div>
+      <div>
+        <h3>Entregas presenciales</h3>
+        <p>UNITEC Campus Ecatepec y estaciones Múzquiz, Ecatepec, Olímpica y Ciudad Azteca (Línea B).</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="drawer-backdrop" id="cartBackdrop">
+    <aside class="drawer" aria-label="Carrito de compras">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="font-family:'Playfair Display',serif;color:var(--purple-deep);">Tu pedido</h2>
+        <button class="btn btn-soft" id="closeCartBtn" type="button">Cerrar</button>
+      </div>
+
+      <div class="drawer-items" id="cartItems"></div>
+
+      <div>
+        <label for="paymentMode" style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:6px;">Modalidad</label>
+        <select id="paymentMode">
+          <option value="Pago completo">Pago completo</option>
+          <option value="Apartado 50% (10 días)">Apartado 50% (10 días)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="deliveryPoint" style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:6px;">Punto de entrega</label>
+        <select id="deliveryPoint">
+          <option value="UNITEC Campus Ecatepec">UNITEC Campus Ecatepec</option>
+          <option value="Metro Línea B - Múzquiz">Metro Línea B - Múzquiz</option>
+          <option value="Metro Línea B - Ecatepec">Metro Línea B - Ecatepec</option>
+          <option value="Metro Línea B - Olímpica">Metro Línea B - Olímpica</option>
+          <option value="Metro Línea B - Ciudad Azteca">Metro Línea B - Ciudad Azteca</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="summaryBox" style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:6px;">Mensaje listo para DM</label>
+        <textarea id="summaryBox" rows="7" readonly></textarea>
+      </div>
+
+      <button class="btn btn-primary" id="copyOrderBtn" type="button">Copiar pedido para DM</button>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast">Copiado al portapapeles</div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 'huda-loose', brand: 'Huda Beauty', name: 'Easy Bake Loose Powder 20g', category: 'Polvos', price: 480, shades: ['Cupcake', 'Pound Cake', 'Cherry Blossom', 'Birthday Cake', 'Matcha Milk Cake'], img: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80' },
+      { id: 'huda-mini', brand: 'Huda Beauty', name: 'Mini Easy Bake Powder 6g', category: 'Polvos', price: 290, shades: ['Peach Pie', 'Sugar Cookie'], img: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80' },
+      { id: 'huda-pressed', brand: 'Huda Beauty', name: 'Easy Bake Pressed Powder 8.5g', category: 'Polvos', price: 450, shades: ['Cherry Blossom', 'Pound Cake', 'Sugar Cookie'], img: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80' },
+      { id: 'huda-blush', brand: 'Huda Beauty', name: 'Blush Filter Liquid Blush 4.5ml', category: 'Rubores', price: 390, shades: ['Intense Guava', 'Peach Sorbet', 'Sunset Lychee', 'Bubblegum', 'Watermelon Pop'], img: 'https://images.unsplash.com/photo-1583241800698-e8ab01830a07?auto=format&fit=crop&w=800&q=80' },
+      { id: 'nyx-hl-stick', brand: 'NYX', name: 'Buttermelt Highlighter Stick 5g', category: 'Iluminadores', price: 260, shades: ['#01 Big Melt Energy', '#09 Melt Down', '#13 Left on Melt'], img: 'https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=800&q=80' },
+      { id: 'nyx-blush', brand: 'NYX', name: 'Buttermelt Blush Powder 5g', category: 'Rubores', price: 250, shades: ['02# Butta Together', '07# Butta With Time', '08# Getting Butta'], img: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80' },
+      { id: 'nyx-hl-powder', brand: 'NYX', name: 'Buttermelt Highlighter Powder 5g', category: 'Iluminadores', price: 250, shades: ['15# U Butta Werk', '25# Butta Than Gold', '30# Butta Bling'], img: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80' },
+      { id: 'rhode-blush', brand: 'Rhode', name: 'Pocket Blush Cream Blusher', category: 'Rubores', price: 460, shades: ['Sleepy Girl', 'Juice Box', 'Tan Line'], img: 'https://images.unsplash.com/photo-1583241800698-e8ab01830a07?auto=format&fit=crop&w=800&q=80' },
+      { id: 'rhode-hl', brand: 'Rhode', name: 'Highlighter Stick 5.3g', category: 'Iluminadores', price: 440, shades: ['Bronzo', 'Sunlight', 'Pearl', 'Rose'], img: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80' },
+      { id: 'rhode-cream', brand: 'Rhode', name: 'Barrier Restore Cream 50ml', category: 'Skincare', price: 520, shades: ['Original 50ml'], img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80' },
+      { id: 'pt-blush', brand: 'Patrick Ta', name: 'Major Headlines Double-Take Blush 5g', category: 'Rubores', price: 560, shades: ["02# She's the Moment", "07# She's Vibrant", "09# She's Wanted", "10# She Left Me on Red", "11# She Goes to the Gym", "14# She's So LA"], img: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80' },
+      { id: 'benefit-blush', brand: 'Benefit', name: 'Liquid Blush 12.5ml', category: 'Rubores', price: 490, shades: ['Tono 1', 'Tono 2', 'Tono 3', 'Tono 4'], img: 'https://images.unsplash.com/photo-1583241800698-e8ab01830a07?auto=format&fit=crop&w=800&q=80' },
+      { id: 'rare-blush', brand: 'Rare Beauty', name: 'Soft Pinch Liquid Blush 7.5ml', category: 'Rubores', price: 470, shades: ['Love', 'Happy', 'Believe', 'Worth', 'Grateful'], img: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    const state = {
+      category: 'Todos',
+      search: '',
+      onlyFavs: false,
+      selectedShade: Object.fromEntries(PRODUCTS.map(p => [p.id, p.shades[0]])),
+      favorites: JSON.parse(localStorage.getItem('makep_favs') || '[]'),
+      cart: JSON.parse(localStorage.getItem('makep_cart') || '[]')
+    };
+
+    const grid = document.getElementById('catalogGrid');
+    const favCount = document.getElementById('favCount');
+    const cartCount = document.getElementById('cartCount');
+    const cartItems = document.getElementById('cartItems');
+    const summaryBox = document.getElementById('summaryBox');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function saveState() {
+      localStorage.setItem('makep_favs', JSON.stringify(state.favorites));
+      localStorage.setItem('makep_cart', JSON.stringify(state.cart));
+      favCount.textContent = state.favorites.length;
+      cartCount.textContent = state.cart.reduce((acc, item) => acc + item.qty, 0);
+    }
+
+    function renderCatalog() {
+      const term = state.search.trim().toLowerCase();
+      const list = PRODUCTS.filter(p => {
+        const matchCat = state.category === 'Todos' || p.category === state.category;
+        const matchFav = !state.onlyFavs || state.favorites.includes(p.id);
+        const matchTerm = !term || `${p.brand} ${p.name} ${p.shades.join(' ')}`.toLowerCase().includes(term);
+        return matchCat && matchFav && matchTerm;
+      });
+
+      grid.innerHTML = list.map(p => {
+        const isFav = state.favorites.includes(p.id);
+        const activeShade = state.selectedShade[p.id];
+        return `
+          <article class="card">
+            <div class="thumb-wrap">
+              <img src="${p.img}" alt="${p.brand} ${p.name}" loading="lazy" />
+              <button class="fav-btn" type="button" onclick="toggleFav('${p.id}')" aria-label="Favorito">${isFav ? '♥' : '♡'}</button>
+            </div>
+            <div class="card-body">
+              <span class="brand-tag">${p.brand} · ${p.category}</span>
+              <h2 class="title">${p.name}</h2>
+              <div class="shades">
+                ${p.shades.map(s => `<button class="shade-btn ${s === activeShade ? 'active' : ''}" type="button" onclick="pickShade('${p.id}', '${s.replace(/'/g, "\\'")}')">${s}</button>`).join('')}
+              </div>
+              <div class="price-row">
+                <span class="price">$${p.price} MXN</span>
+                <button class="btn btn-primary" type="button" onclick="addToCart('${p.id}')">Agregar</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('') || '<p style="grid-column:1/-1;text-align:center;color:var(--muted);">No hay productos que coincidan.</p>';
+    }
+
+    function renderCart() {
+      const mode = document.getElementById('paymentMode').value;
+      const point = document.getElementById('deliveryPoint').value;
+
+      if (!state.cart.length) {
+        cartItems.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Tu carrito está vacío.</p>';
+        summaryBox.value = `Hola @makep_cosmetics, quiero confirmar disponibilidad.\nEntrega: ${point}\nModalidad: ${mode}`;
+        return;
+      }
+
+      cartItems.innerHTML = state.cart.map((item, i) => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:700;font-size:0.92rem;">${item.brand} ${item.name}</div>
+            <div style="font-size:0.8rem;color:var(--muted);">Tono: ${item.shade} · $${item.price} MXN</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="btn btn-soft" style="padding:4px 10px;" type="button" onclick="changeQty(${i}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="btn btn-soft" style="padding:4px 10px;" type="button" onclick="changeQty(${i}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      const total = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const deposit = Math.round(total * 0.5);
+      const lines = state.cart.map(item => `- ${item.qty}x ${item.brand} ${item.name} (${item.shade}) - $${item.price * item.qty} MXN`).join('\n');
+
+      summaryBox.value =
+`Hola @makep_cosmetics, quiero confirmar disponibilidad de este pedido:
+${lines}
+Total: $${total} MXN
+Modalidad: ${mode}${mode.includes('50%') ? ` (Anticipo: $${deposit} MXN, 10 días para liquidar)` : ''}
+Punto de entrega: ${point}
+Entiendo que no hay cancelaciones ni devoluciones.`;
+    }
+
+    window.pickShade = (id, shade) => {
+      state.selectedShade[id] = shade;
+      renderCatalog();
+    };
+
+    window.toggleFav = (id) => {
+      state.favorites = state.favorites.includes(id)
+        ? state.favorites.filter(x => x !== id)
+        : [...state.favorites, id];
+      saveState();
+      renderCatalog();
+    };
+
+    window.addToCart = (id) => {
+      const p = PRODUCTS.find(x => x.id === id);
+      const shade = state.selectedShade[id];
+      const existing = state.cart.find(item => item.id === id && item.shade === shade);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id: p.id, brand: p.brand, name: p.name, shade, price: p.price, qty: 1 });
+      saveState();
+      renderCart();
+      showToast('Agregado al carrito');
+    };
+
+    window.changeQty = (index, delta) => {
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) state.cart.splice(index, 1);
+      saveState();
+      renderCart();
+    };
+
+    document.getElementById('categoryChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      state.category = btn.dataset.cat;
+      state.onlyFavs = false;
+      renderCatalog();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderCatalog();
+    });
+
+    document.getElementById('favFilterBtn').addEventListener('click', () => {
+      state.onlyFavs = !state.onlyFavs;
+      renderCatalog();
+      showToast(state.onlyFavs ? 'Mostrando favoritos' : 'Mostrando catálogo');
+    });
+
+    const backdrop = document.getElementById('cartBackdrop');
+    document.getElementById('openCartBtn').addEventListener('click', () => {
+      renderCart();
+      backdrop.classList.add('open');
+    });
+    document.getElementById('closeCartBtn').addEventListener('click', () => backdrop.classList.remove('open'));
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.classList.remove('open'); });
+    document.getElementById('paymentMode').addEventListener('change', renderCart);
+    document.getElementById('deliveryPoint').addEventListener('change', renderCart);
+
+    document.getElementById('copyOrderBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(summaryBox.value);
+        showToast('Pedido copiado para DM');
+      } catch {
+        summaryBox.select();
+        document.execCommand('copy');
+        showToast('Pedido copiado');
+      }
+    });
+
+    saveState();
+    renderCatalog();
+    renderCart();
+  </script>
+</body>
+</html>
